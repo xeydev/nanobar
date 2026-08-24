@@ -25,6 +25,14 @@ public struct BarRootView: View {
         .environment(\.monitorID, monitorID)
         .environment(\.pillStyle, PillStyle(cfg.pill))
         .environment(\.barPosition, pos)
+        .onHover { isHovering in
+            if isHovering, let script = cfg.bar.onHoverScript, !script.isEmpty {
+                let task = Process()
+                task.launchPath = "/bin/bash"
+                task.arguments = ["-c", script]
+                try? task.run()
+            }
+        }
     }
 
     private var workspaces: some View {

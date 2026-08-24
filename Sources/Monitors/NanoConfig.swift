@@ -107,6 +107,7 @@ public struct NanoConfig: Sendable {
         /// Gap between bar background edge and pill widgets.
         public var padding:      SideInsets   = SideInsets(all: 8)
         public var border:       BorderConfig = BorderConfig(enabled: false)
+        public var onHoverScript: String?     = nil
 
         /// Parsed `position` string. Falls back to `.top` for unrecognized values.
         public var resolvedPosition: BarPosition {
@@ -174,6 +175,7 @@ public struct NanoConfig: Sendable {
         bar.margin       = Self.insets(v, "bar-margin",  base: bar.margin)
         bar.padding      = Self.insets(v, "bar-padding", base: bar.padding)
         bar.border       = Self.border(v, "bar-border",  base: bar.border)
+        bar.onHoverScript = v["bar-on-hover-script"]      ?? bar.onHoverScript
 
         pill.style        = v["pill-style"]                     ?? pill.style
         pill.height       = Self.double(v["pill-height"])        ?? pill.height
@@ -262,6 +264,7 @@ public struct NanoConfig: Sendable {
         # bar-border = false
         # bar-border-width = 0.75
         # bar-border-color = #FFFFFF59
+        # bar-on-hover-script = "/path/to/script.sh"
 
         # ── Pill ──────────────────────────────────────────────────────────────────────
         # pill-style = blur                  # liquidGlass | blur | solid | none
